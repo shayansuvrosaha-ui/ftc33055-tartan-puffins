@@ -5,9 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fdd89014-45c6-436f-94fb-5a816984b8be" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-Black.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-BlackOblique.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-Book.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-BookOblique.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-Heavy.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-HeavyOblique.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-Light.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-LightOblique.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-Medium.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-MediumOblique.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-Oblique.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/fonts/avenir/Avenir-Roman.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,6 +30,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="HTML File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -26,61 +39,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2660925456133398" />
-      <entry key="MS500" value="1.7674441850294402" />
-      <entry key="S2" value="2.137180830021003" />
-      <entry key="S5" value="3.1482017679958463" />
-      <entry key="S10" value="4.143200386151893" />
-      <entry key="S30" value="5.247392139492093" />
-      <entry key="S60" value="5.603835515866317" />
-      <entry key="M2" value="5.796678881121246" />
-      <entry key="M5" value="5.917377405263567" />
-      <entry key="M10" value="5.958469866055702" />
-      <entry key="M15" value="5.972264377879818" />
-      <entry key="M30" value="5.986107696635839" />
-      <entry key="H1" value="5.993047714111377" />
-      <entry key="H2" value="5.996522322110477" />
-      <entry key="H4" value="5.998260777144599" />
-      <entry key="D1" value="5.999710076188373" />
-      <entry key="W1" value="5.999958581006251" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000555389096823" />
+      <entry key="S2" value="1.1999400179063344" />
+      <entry key="S5" value="1.8731856348586837" />
+      <entry key="S10" value="2.563950863816513" />
+      <entry key="S30" value="3.4392231205560346" />
+      <entry key="S60" value="4.294663913959954" />
+      <entry key="M2" value="6.591030556001555" />
+      <entry key="M5" value="14.21070838384906" />
+      <entry key="M10" value="30.669759253820363" />
+      <entry key="M15" value="46.73489062856797" />
+      <entry key="M30" value="79.01726805361585" />
+      <entry key="H1" value="107.00399776380806" />
+      <entry key="H2" value="125.82217863661882" />
+      <entry key="H4" value="136.8196838579217" />
+      <entry key="D1" value="154.64638802780627" />
+      <entry key="W1" value="173.40241948253333" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS500" value="9.96765368557776E-174" />
+      <entry key="S2" value="9.17636132032282E-44" />
+      <entry key="S5" value="9.217187139915161E-18" />
+      <entry key="S10" value="4.291727038409081E-9" />
+      <entry key="S30" value="0.002581851932267428" />
+      <entry key="S60" value="0.07392730964959784" />
+      <entry key="M2" value="0.48059081339185306" />
+      <entry key="M5" value="2.5298363902546055" />
+      <entry key="M10" value="5.917207562674609" />
+      <entry key="M15" value="8.6180587953864" />
+      <entry key="M30" value="13.942471090606697" />
+      <entry key="H1" value="18.870749915695917" />
+      <entry key="H2" value="22.402672413615633" />
+      <entry key="H4" value="24.54649994729978" />
+      <entry key="D1" value="26.818880981058783" />
+      <entry key="W1" value="27.758642506434512" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8036333290794394" />
-      <entry key="MS500" value="1.6148464856330647" />
-      <entry key="S2" value="2.075707355925875" />
-      <entry key="S5" value="3.0742382762660574" />
-      <entry key="S10" value="4.077561569295142" />
-      <entry key="S30" value="5.2140708952091845" />
-      <entry key="S60" value="5.585259838211431" />
-      <entry key="M2" value="5.7868671246563945" />
-      <entry key="M5" value="5.91332074490472" />
-      <entry key="M10" value="5.95641900544578" />
-      <entry key="M15" value="5.970892090188492" />
-      <entry key="M30" value="5.9854190189479715" />
-      <entry key="H1" value="5.992702739887892" />
-      <entry key="H2" value="5.9963496759133985" />
-      <entry key="H4" value="5.998174414244635" />
-      <entry key="D1" value="5.999695676841181" />
-      <entry key="W1" value="5.999956523821175" />
+      <entry key="MS100" value="0.7791645796604998" />
+      <entry key="MS500" value="0.9513615732641764" />
+      <entry key="S2" value="1.1046037957627644" />
+      <entry key="S5" value="1.7215348098848782" />
+      <entry key="S10" value="2.4331165904311183" />
+      <entry key="S30" value="3.3768411464571852" />
+      <entry key="S60" value="4.331035257838759" />
+      <entry key="M2" value="7.044796413698759" />
+      <entry key="M5" value="16.70856895067759" />
+      <entry key="M10" value="36.55262751641064" />
+      <entry key="M15" value="55.32073951098426" />
+      <entry key="M30" value="92.93497976122828" />
+      <entry key="H1" value="125.85854720639087" />
+      <entry key="H2" value="148.2154116633729" />
+      <entry key="H4" value="161.3610605421024" />
+      <entry key="D1" value="181.46431194491768" />
+      <entry key="W1" value="201.16091181765665" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
@@ -99,13 +112,27 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "C:/Users/mattm/WebstormProjects/campbellrobotics33055/fonts",
+    "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\mattm\WebstormProjects\campbellrobotics33055\fonts" />
+      <recent name="C:\Users\mattm\WebstormProjects\campbellrobotics33055" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\mattm\WebstormProjects\campbellrobotics33055\fonts\avenir" />
+      <recent name="C:\Users\mattm\WebstormProjects\campbellrobotics33055\fonts" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -120,7 +147,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1795474531673</updated>
-      <workItem from="1795474533072" duration="1141000" />
+      <workItem from="1795474533072" duration="7389000" />
     </task>
     <servers />
   </component>
