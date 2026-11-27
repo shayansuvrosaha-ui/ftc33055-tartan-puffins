@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Robot · Tartan Puffins · FTC Team #33055</title>
+    <meta name="description" content="The robot of FTC Team #33055: the 2026–27 reveal, and how our DECODE robot worked.">
+    <link rel="icon" href="../assets/img/puffin-mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Zen+Dots&display=swap">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== Masthead + tabs (same on every page — keep in sync) ===== -->
+<header class="masthead">
+    <div class="masthead__top">
+        <a class="brand" href="../index.html">
+            <img src="../assets/img/puffin-mark.svg" alt="" width="42" height="42">
+            <span>
+                <span class="brand__name">Tartan Puffins</span>
+                <span class="brand__sub">FTC Team #33055 · Campbell Robotics 2</span>
+            </span>
+        </a>
+        <p class="masthead__season">2026–27 season</p>
+    </div>
+    <nav class="tabs" aria-label="Main">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="robot.html" aria-current="page">Robot</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="outreach.html">Outreach</a></li>
+            <li><a href="sponsors.html">Sponsors</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="join.html">Join us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="page" id="main">
+
+    <section class="page-title">
+        <p class="label">Page 2</p>
+        <h1>Robot</h1>
+        <p class="lede">Every season FIRST releases a new game, and we design a new robot to play it.</p>
+    </section>
+
+    <section class="section" aria-labelledby="this-season">
+        <h2 id="this-season">2026–27 robot</h2>
+        <p class="todo"><b>To be added</b>Photos and specs go here once we reveal this season’s robot.</p>
+    </section>
+
+    <section class="section" aria-labelledby="decode">
+        <h2 id="decode">DECODE robot (2025–26)</h2>
+        <p class="measure">In DECODE, robots pick up balls called artifacts and launch them into their alliance’s goal. Our strategists ran a point analysis at the start of the season and decided <mark>cycle time mattered most</mark>, so we built around a stronger intake and automatic aiming.</p>
+        <div class="table-wrap">
+            <table>
+                <caption>Table 2. Version 3 of the robot, as taken to the Rocky Mountain Premier Event in July 2026.</caption>
+                <thead>
+                    <tr><th scope="col">Subsystem</th><th scope="col">What we used</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Drivetrain</th><td>Mecanum drive, four goBILDA 5203 motors<small>Versions 1 and 2 used two drive wheels at the front and two omni wheels at the back: hard to push around, but slow to turn.</small></td></tr>
+                    <tr><th scope="row">Intake</th><td>Full-width intake ramp, two REV UltraPlanetary motors<small>Rebuilt after the qualifier so balls get pulled in instead of pushed away.</small></td></tr>
+                    <tr><th scope="row">Indexing</th><td>Two kicker servos and two throughput wheels<small>A throughput correction bracket nudges each ball fully into the firing chamber.</small></td></tr>
+                    <tr><th scope="row">Shooter</th><td>Dual flywheel on REV UltraPlanetary motors<small>Voltage-compensated PIDF control, with feedforward fitted to a quadratic.</small></td></tr>
+                    <tr><th scope="row">Vision</th><td>Limelight camera on a vertical mount<small>Our own SnapScript pipeline works out where we are from AprilTags.</small></td></tr>
+                    <tr><th scope="row">Localization</th><td>goBILDA Pinpoint odometry with Pedro Pathing<small>Vision is blended in with a complementary filter, so corrections stay smooth.</small></td></tr>
+                    <tr><th scope="row">Sensors</th><td>REV colour and distance sensors<small>LEDs show the driver what’s loaded in the firing chamber.</small></td></tr>
+                    <tr><th scope="row">Control</th><td>REV Control Hub and Expansion Hub, programmed in Java</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="auto">
+        <h2 id="auto">Autonomous</h2>
+        <div class="table-wrap">
+            <table>
+                <caption>Table 3. Our two autonomous routines.</caption>
+                <thead>
+                    <tr><th scope="col">Routine</th><th scope="col">Balls</th><th scope="col">Path</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">ClosePath</th><td>12</td><td>Fires the preloads, collects the middle row and fires, opens the gate, then collects the closest row and fires again, all from the close zone.</td></tr>
+                    <tr><th scope="row">FarPath</th><td>9</td><td>Fires the preloads, collects the farthest row and fires from the far zone, then grabs the balls in the corner and fires again.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section measure" aria-labelledby="teleop">
+        <h2 id="teleop">Driver help in TeleOp</h2>
+        <ul class="notes">
+            <li><strong>Automatic flywheel speed.</strong> The robot’s position goes into a quadratic fit built from shots logged during driver practice. We can redo the fit any time.</li>
+            <li><strong>Lock onto goal.</strong> Our shooter sits off-centre, so the robot aims its shooting ramp, not its middle, at the goal, using a bit of trigonometry.</li>
+            <li><strong>Move to shooting zone.</strong> The Java Topology Suite checks whether we’re inside a shooting zone. If not, the robot drives to the nearest point that is.</li>
+            <li><strong>Eject artifact.</strong> Picked up more than three? The intake reverses for a moment to spit one out.</li>
+        </ul>
+    </section>
+
+    <section class="section" aria-labelledby="limelight">
+        <h2 id="limelight">Worked example: aiming the Limelight</h2>
+        <div class="calc">
+            <p>The AprilTag is 90 cm high and the camera sits at 30 cm. We want to see the tag from 120 cm away.</p>
+            <p class="eq">tan⁻¹(60 ÷ 120) = 26.6°</p>
+            <p class="eq">26.6° − (42° ÷ 2) = 5.6° of tilt</p>
+            <p>Tilted like that, the camera couldn’t see balls on the floor closer than about a metre. So we turned the Limelight on its side, trading width for height, and now it sees both the tag and the artifacts.</p>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="versions">
+        <h2 id="versions">Versions</h2>
+        <div class="table-wrap">
+            <table>
+                <caption>Table 4. What changed between versions.</caption>
+                <thead>
+                    <tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Changes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">V1</th><td class="nowrap">Jan 2026</td><td>Saskatchewan Scrimmage</td><td>A simple, sturdy intake ramp that ran low to the ground.</td></tr>
+                    <tr><th scope="row">V2</th><td class="nowrap">Jan 2026</td><td>Buffalo Jump Qualifier</td><td>The ramp got chewed up, and some balls were pushed away instead of pulled in.</td></tr>
+                    <tr><th scope="row">V3</th><td class="nowrap">Jul 2026</td><td>Rocky Mountain Premier</td><td>Mecanum drive, a full-width intake ramp and an extra servo wheel to feed the firing chamber.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section measure" aria-labelledby="turret">
+        <h2 id="turret">The robot we didn’t finish</h2>
+        <p>After the qualifier, a tour from team #27272, the Sparkans Sharkans, showed us what a turret can do for cycle speed and targeting. We designed a working turret, but with parts delayed by tariffs and global conflict, the rest of that robot couldn’t be finished in time.</p>
+        <p>Nothing went to waste. We had designed every part to be modular, so much of that work moved straight onto our main robot.</p>
+    </section>
+
+    <section class="section measure" aria-labelledby="process">
+        <h2 id="process">Design process</h2>
+        <ol class="notes">
+            <li>Brainstorm</li>
+            <li>Sketch</li>
+            <li>CAD</li>
+            <li>Prototype and build</li>
+            <li>Test and improve</li>
+        </ol>
+        <p class="caption">Most prototypes start as cardboard or paper with off-the-shelf parts, so we can prove an idea before modelling it in CAD.</p>
+    </section>
+
+</main>
+
+<!-- ===== Document footer (same on every page — update the page number) ===== -->
+<footer class="doc-footer">
+    <div class="doc-footer__bar">
+        <span>FTC Team #33055 · Campbell Robotics 2 · Tartan Puffins</span>
+        <span class="doc-footer__page">Page 2 of 7</span>
+    </div>
+    <ul class="doc-footer__links">
+        <li><a href="https://www.instagram.com/campbellrobotics/">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@campbellrobotics">YouTube</a></li>
+        <li><a href="https://www.firstinspires.org/">FIRST</a></li>
+    </ul>
+    <p class="doc-footer__fine">© <span data-year>2026</span> Campbell Robotics, Campbell Collegiate, Regina, SK. FIRST® and FIRST® Tech Challenge are registered trademarks of FIRST.</p>
+</footer>
+</body>
+</html>

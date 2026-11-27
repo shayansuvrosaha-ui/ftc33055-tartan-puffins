@@ -1,8 +1,8 @@
 {
   "name": "campbellrobotics33055",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Website for FTC Team #33055, the Tartan Puffins (Campbell Robotics, Campbell Collegiate).",
+  "main": "assets/js/main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
