@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
     <title>Team · Tartan Puffins · FTC Team #33055</title>
     <meta name="description" content="Meet FTC Team #33055 from Campbell Collegiate: how we work, our coaches and our mentors.">
     <link rel="icon" href="../assets/img/puffin-mark.svg" type="image/svg+xml">
@@ -38,6 +40,9 @@
             <li><a href="join.html">Join us</a></li>
         </ul>
     </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Light / dark">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+    </button>
 </header>
 
 <main class="page" id="main">

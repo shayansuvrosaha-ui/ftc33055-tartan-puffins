@@ -59,6 +59,11 @@ Clean "tech studio" look, using a 60 / 30 / 10 colour rule:
   A lighter green (`#4cc36d`) is used only on dark backgrounds.
 - **Fonts:** Chakra Petch (headings), Avenir (body), JetBrains Mono (labels and code), Zen Dots (the team wordmark).
 - **Home hero:** a code panel that describes the DECODE V3 robot in Java. Edit it in `index.html`.
+- **Dark mode:** the round button at the right of the header switches light/dark. Each visitor's choice is
+  remembered; until they pick, the site follows their device's setting. Dark mode keeps the same rule —
+  near-black background, cream text, lightened team green as the only accent. Its colours are in
+  `assets/css/main.css` under `:root[data-theme="dark"]`. Each page's `<head>` has a one-line script that
+  applies the saved theme before the page draws, so there is no white flash.
 
 ## Still to fill in
 
