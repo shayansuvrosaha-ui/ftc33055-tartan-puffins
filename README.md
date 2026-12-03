@@ -19,7 +19,8 @@ ftc_website/
 │   ├── css/
 │   │   └── main.css        All styles (colours, fonts, tabs, tables, footer)
 │   ├── js/
-│   │   └── main.js         Keeps the footer year current
+│   │   ├── main.js         Light/dark toggle, footer year
+│   │   └── puffin-egg.js   Logo animation (puffin catches fish, 33055 hovers)
 │   ├── fonts/avenir/       Avenir font files (body text)
 │   └── img/
 │       └── puffin-mark.svg Logo mark, also used as the favicon
@@ -64,6 +65,12 @@ Clean "tech studio" look, using a 60 / 30 / 10 colour rule:
   near-black background, cream text, lightened team green as the only accent. Its colours are in
   `assets/css/main.css` under `:root[data-theme="dark"]`. Each page's `<head>` has a one-line script that
   applies the saved theme before the page draws, so there is no white flash.
+- **Logo animation:** clicking the puffin icon in the header plays a short scene in the middle of the screen —
+  a puffin flies in, dives, comes up with fish, and "FTC TEAM 33055" hovers above it. The team name next to
+  the icon is still the link to the home page. It closes on click or Esc, or by itself after about 7 seconds.
+  Everything is in `assets/js/puffin-egg.js`: the drawing (`SCENE`), the timings (`MOTION`) and the flight
+  path (`PUFFIN_PATH`). Its colours are at the end of `assets/css/main.css`. Visitors whose device asks for
+  reduced motion see the finished picture with a short fade instead.
 
 ## Still to fill in
 

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Zen+Dots&display=swap">
     <link rel="stylesheet" href="../assets/css/main.css">
     <script src="../assets/js/main.js" defer></script>
+    <script src="../assets/js/puffin-egg.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -20,13 +21,15 @@
 <!-- ===== Masthead + tabs (same on every page — keep in sync) ===== -->
 <header class="masthead">
     <div class="masthead__top">
-        <a class="brand" href="../index.html">
-            <img src="../assets/img/puffin-mark.svg" alt="" width="42" height="42">
-            <span>
+        <div class="brand">
+            <button class="brand__egg" type="button" data-puffin-egg aria-label="Play the puffin animation" title="Click the puffin">
+                <img src="../assets/img/puffin-mark.svg" alt="" width="42" height="42">
+            </button>
+            <a class="brand__home" href="../index.html">
                 <span class="brand__name">Tartan Puffins</span>
                 <span class="brand__sub">FTC Team #33055 · Campbell Robotics 2</span>
-            </span>
-        </a>
+            </a>
+        </div>
         <p class="masthead__season">2026–27 season</p>
     </div>
     <nav class="tabs" aria-label="Main">
