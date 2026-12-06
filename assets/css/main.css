@@ -1058,6 +1058,22 @@ ol.notes > li::before {
     display: none;
 }
 
+/* Home page intro: the same dim cover, painted from the very first frame
+   (a class set in index.html's <head>), so the page never flashes before
+   the scene appears. The scene removes it as it opens. */
+html.intro-pending {
+    overflow: hidden;
+}
+
+html.intro-pending::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgb(10 13 11 / 0.62);
+    backdrop-filter: blur(4px);
+}
+
 .puffin-egg:focus {
     outline: none;
 }

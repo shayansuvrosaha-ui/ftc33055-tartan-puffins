@@ -1,10 +1,13 @@
 /* ==========================================================================
-   Tartan Puffins · FTC Team #33055 — logo easter egg
+   Tartan Puffins · FTC Team #33055 — puffin scene (home intro + logo)
    --------------------------------------------------------------------------
-   Click the puffin logo in the header: in a round window in the middle of
-   the screen, a puffin flies in, dives, comes up with fish in its beak, and
-   the team number 33055 hovers above it. Click anywhere or press Esc to
-   close; it also closes by itself after a few seconds.
+   In a round window in the middle of the screen, a puffin flies in, dives,
+   comes up with fish in its beak, and the team number 33055 hovers above it.
+
+   - It plays by itself whenever someone lands on the home page (the page's
+     <body> has data-puffin-intro), and on any page when the puffin logo in
+     the header is clicked.
+   - Click anywhere or press Esc to skip/close; it also closes by itself.
 
    - Uses the browser's built-in Web Animations API (element.animate), so no
      libraries and no build step. Only transform and opacity are animated.
@@ -29,7 +32,8 @@
         wave: 3200,     // one wave length drifting past
         bob: 1100,      // floating on the water
         hover: 1600,    // 33055 drifting up and down
-        hold: 4000,     // how long the finished scene stays up
+        hold: 4000,     // how long the finished scene stays up (logo click)
+        introHold: 2500, // the same, for the home page intro — shorter, so the page isn't blocked long
         ease: {
             smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
             inOut: "cubic-bezier(0.45, 0, 0.55, 1)",
@@ -160,14 +164,17 @@
     }
 
     /* ---- The full animation ------------------------------------------- */
-    function playScene() {
+    function playScene({ fadeIn = true } = {}) {
         const { ease } = MOTION;
         const splash = [
             { opacity: 0.9, transform: "scale(0.3)" },
             { opacity: 0, transform: "scale(2.6)" },
         ];
 
-        run(overlay, [{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.normal, easing: ease.smooth });
+        // The intro skips this: the page is already dimmed by the cover from <head>.
+        if (fadeIn) {
+            run(overlay, [{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.normal, easing: ease.smooth });
+        }
         run($(".puffin-egg__stage"), [
             { opacity: 0, transform: "scale(0.94)" },
             { opacity: 1, transform: "scale(1)" },
@@ -244,7 +251,10 @@
     }
 
     /* ---- Open and close ------------------------------------------------ */
-    function open() {
+    let returnFocus = null;
+
+    /* intro: true when it plays by itself on the home page, false for a logo click. */
+    function open({ intro = false } = {}) {
         if (isOpen) return;
         if (!overlay) build();
         if (fadeOut) {
@@ -253,17 +263,24 @@
         }
         cancelAll();
         isOpen = true;
+        returnFocus = intro ? null : trigger;
+        $(".puffin-egg__hint").textContent = intro
+            ? "Click anywhere or press Esc to skip"
+            : "Click anywhere or press Esc to close";
         overlay.hidden = false;
+        // The cover painted from <head> hands over to the scene in the same frame.
+        document.documentElement.classList.remove("intro-pending");
         document.documentElement.style.overflow = "hidden";
         overlay.focus({ preventScroll: true });
 
+        const hold = intro ? MOTION.introHold : MOTION.hold;
         if (reduceMotion.matches) {
             // The finished picture, no movement.
-            run(overlay, [{ opacity: 0 }, { opacity: 1 }], { duration: 150 });
-            closeTimer = window.setTimeout(close, MOTION.hold + 1500);
+            if (!intro) run(overlay, [{ opacity: 0 }, { opacity: 1 }], { duration: 150 });
+            closeTimer = window.setTimeout(close, hold + 1500);
         } else {
-            playScene();
-            closeTimer = window.setTimeout(close, HOVER_AT + MOTION.hold);
+            playScene({ fadeIn: !intro });
+            closeTimer = window.setTimeout(close, HOVER_AT + hold);
         }
     }
 
@@ -275,7 +292,7 @@
         }
         overlay.hidden = true;
         document.documentElement.style.overflow = "";
-        trigger.focus({ preventScroll: true });
+        if (returnFocus) returnFocus.focus({ preventScroll: true });
     }
 
     function close() {
@@ -299,7 +316,7 @@
         finish();
     }
 
-    trigger.addEventListener("click", open);
+    trigger.addEventListener("click", () => open());
 
     document.addEventListener("keydown", (event) => {
         if (!isOpen) return;
@@ -311,4 +328,21 @@
     document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "hidden") closeNow();
     });
+
+    // Home page intro: play as soon as the page is on screen. If the page was
+    // opened in a background tab, wait until the visitor switches to it, so
+    // they don't miss it.
+    if (document.body.hasAttribute("data-puffin-intro")) {
+        const startIntro = () => open({ intro: true });
+        if (document.visibilityState === "visible") {
+            startIntro();
+        } else {
+            const whenVisible = () => {
+                if (document.visibilityState !== "visible") return;
+                document.removeEventListener("visibilitychange", whenVisible);
+                startIntro();
+            };
+            document.addEventListener("visibilitychange", whenVisible);
+        }
+    }
 })();

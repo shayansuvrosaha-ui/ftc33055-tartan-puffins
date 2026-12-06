@@ -14,8 +14,11 @@
     <link rel="stylesheet" href="assets/css/main.css">
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/puffin-egg.js" defer></script>
+    <!-- Home page intro: dim the page from the very first frame, until the puffin scene takes over
+         (assets/js/puffin-egg.js). Removes itself after 3 s in case the script can't run. -->
+    <script>if(document.visibilityState==="visible"){document.documentElement.classList.add("intro-pending");setTimeout(function(){document.documentElement.classList.remove("intro-pending")},3000)}</script>
 </head>
-<body>
+<body data-puffin-intro>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ===== Header + tabs (same on every page — keep in sync) ===== -->
