@@ -905,7 +905,6 @@ ol.notes > li::before {
 }
 
 .rows a:hover {
-    background: var(--fg-05);
     color: var(--fg);
 }
 
@@ -1142,4 +1141,208 @@ html.intro-pending::after {
 .pe-wing {
     transform-box: fill-box;
     transform-origin: 80% 30%;   /* the shoulder */
+}
+
+/* Interactions (assets/js/motion.js, main.js) -----------------------------
+   Only transform and opacity move (plus the one circle reveal for the
+   theme switch). The reduced-motion block at the end turns it all off. */
+
+/* Scroll progress line under the header */
+.scroll-progress {
+    position: absolute;
+    inset: auto 0 -1px 0;
+    block-size: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* Sliding underline in the menu */
+.tabs {
+    position: relative;
+}
+
+.tabs__indicator {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    block-size: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tabs__indicator.is-ready {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+}
+
+/* Robot version tabs in the code panel */
+.terminal__tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+}
+
+.terminal__tab {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--on-surface-10);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--on-surface-45);
+    font: inherit;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.15s;
+}
+
+.terminal__tab:hover {
+    border-color: var(--on-surface-45);
+    color: var(--on-surface);
+}
+
+.terminal__tab:active {
+    transform: scale(0.95);
+}
+
+.terminal__tab[aria-selected="true"] {
+    border-color: var(--accent-on-surface);
+    background: var(--accent-on-surface);
+    color: var(--surface);
+    font-weight: 500;
+}
+
+.terminal pre:focus-visible {
+    outline-offset: -4px;
+}
+
+.terminal__caret {
+    display: none;
+    inline-size: 0.55em;
+    block-size: 1.1em;
+    margin-inline-start: 1px;
+    background: var(--accent-on-surface);
+    vertical-align: text-bottom;
+}
+
+.terminal__caret.is-on {
+    display: inline-block;
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Blocks that rise in once as they scroll into view (only while motion.js runs) */
+html.motion-on .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+html.motion-on .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+/* Small touches */
+.btn:active {
+    transform: scale(0.97);
+}
+
+.rows a {
+    position: relative;
+    isolation: isolate;
+}
+
+.rows a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fg-05);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rows a:hover::before,
+.rows a:focus-visible::before {
+    transform: scaleX(1);
+}
+
+.page tbody tr:hover {
+    background: var(--fg-05);
+}
+
+/* Page-to-page transitions: the header stays put, the page slides softly. */
+@view-transition {
+    navigation: auto;
+}
+
+.masthead {
+    view-transition-name: masthead;
+}
+
+::view-transition-old(root) {
+    animation: page-out 0.22s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-out {
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+/* Light/dark switch: the new theme grows as a circle from the button (main.js). */
+html.theme-switching .masthead {
+    view-transition-name: none;
+}
+
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    .tabs__indicator.is-ready,
+    .rows a::before,
+    .btn,
+    .terminal__tab {
+        transition: none;
+    }
+
+    .btn:active,
+    .terminal__tab:active {
+        transform: none;
+    }
+
+    .terminal__caret.is-on {
+        animation: none;
+    }
 }

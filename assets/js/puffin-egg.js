@@ -295,10 +295,17 @@
         if (returnFocus) returnFocus.focus({ preventScroll: true });
     }
 
+    // Tells the rest of the site (motion.js) that the scene is going away,
+    // so the home page can rise in as the intro fades.
+    function announceClose() {
+        document.dispatchEvent(new CustomEvent("puffin:close", { detail: { intro: returnFocus === null } }));
+    }
+
     function close() {
         if (!isOpen) return;
         isOpen = false;
         window.clearTimeout(closeTimer);
+        announceClose();
         fadeOut = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
             duration: reduceMotion.matches ? 150 : MOTION.normal,
             easing: MOTION.ease.smooth,
@@ -313,6 +320,7 @@
         if (!isOpen) return;
         isOpen = false;
         window.clearTimeout(closeTimer);
+        announceClose();
         finish();
     }
 

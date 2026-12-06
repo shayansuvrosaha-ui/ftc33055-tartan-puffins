@@ -20,7 +20,8 @@ ftc_website/
 │   │   └── main.css        All styles (colours, fonts, tabs, tables, footer)
 │   ├── js/
 │   │   ├── main.js         Light/dark toggle, footer year
-│   │   └── puffin-egg.js   Logo animation (puffin catches fish, 33055 hovers)
+│   │   ├── puffin-egg.js   Puffin scene (home intro + logo click)
+│   │   └── motion.js       Interactions (version switcher, progress line, menu underline, reveals)
 │   ├── fonts/avenir/       Avenir font files (body text)
 │   └── img/
 │       └── puffin-mark.svg Logo mark, also used as the favicon
@@ -74,6 +75,18 @@ Clean "tech studio" look, using a 60 / 30 / 10 colour rule:
     To turn the intro off, remove `data-puffin-intro` and that `<head>` script.
   - **Logo:** clicking the puffin icon in the header plays it on any page. The team name next to the icon is
     still the link to the home page. It closes on click or Esc, or by itself after about 7.5 seconds.
+- **Interactions** (`assets/js/motion.js`, styles in the "Interactions" section at the end of `main.css`):
+  - **Robot version switcher:** V1 / V2 / V3 tabs in the home page code panel re-type the robot's code and swap
+    the stats. The snippets are in `VERSIONS` at the top of `motion.js`.
+  - **Progress line:** a thin green line under the header fills as you scroll.
+  - **Menu underline:** slides to the tab you point at, and rests under the current page.
+  - **Reveals:** the home strip, Explore rows, table rows and "How we work" columns rise in once as you scroll.
+    The home hero rises in as the intro closes.
+  - **Page transitions:** the header stays put while the page slides softly (CSS `@view-transition`; browsers
+    without it just change page normally).
+  - **Light/dark switch:** the new theme grows as a circle from the toggle (in `main.js`).
+  - Only transform and opacity move. Visitors who ask for reduced motion get instant changes, and nothing is
+    hidden unless the script runs.
   Everything is in `assets/js/puffin-egg.js`: the drawing (`SCENE`), the timings (`MOTION`) and the flight
   path (`PUFFIN_PATH`). Its colours are at the end of `assets/css/main.css`. Visitors whose device asks for
   reduced motion see the finished picture with a short fade instead.
